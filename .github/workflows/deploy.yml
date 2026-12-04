@@ -14,10 +14,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build & restart
         run: |
-          cd /home/paulo/portfolio-web
+          cd /home/paulo/personal/portfolio-web
           git pull origin main
-          /home/paulo/.local/share/mise/installs/bun/latest/bin/bun install
+          /home/paulo/.local/share/mise/installs/bun/latest/bin/bun install --frozen-lockfile
           /home/paulo/.local/share/mise/installs/bun/latest/bin/bun run build
           systemctl --user restart portfolio-web
           sleep 3
-          if curl -sf http://localhost:3000/en >/dev/null; then echo "::notice::Portfolio OK"; else echo "::error::Portfolio FAILED"; systemctl --user status portfolio-web --no-pager -n 10; fi
+          if curl -sf http://localhost:3000/en/ >/dev/null && curl -sf http://localhost:3000/es/ >/dev/null; then
+            echo "::notice::Portfolio OK"
+          else
+            echo "::error::Portfolio FAILED"
+            systemctl --user status portfolio-web --no-pager -n 10
+            exit 1
+          fi

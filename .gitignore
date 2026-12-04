@@ -43,3 +43,10 @@ next-env.d.ts
 # local debug artifacts
 .playwright-mcp/
 retro-*.png
+
+# vite
+/dist/
+/.ssr/
+
+# agent workspace
+/.superpowers/

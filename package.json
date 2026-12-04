@@ -1,44 +1,39 @@
 {
   "name": "portfolio-web",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "biome lint .",
-    "lint:fix": "biome lint . --write",
-    "format": "biome format . --write",
-    "format:check": "biome format ."
+    "dev": "vite",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir .ssr",
+    "prerender": "bun scripts/prerender.mjs",
+    "build": "rm -rf dist .ssr && bun run build:client && bun run build:ssr && bun run prerender",
+    "serve": "bun server.ts",
+    "qa": "bun scripts/qa.mjs",
+    "lint": "biome check .",
+    "format": "biome format . --write"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@formatjs/intl-localematcher": "^0.8.3",
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "@tanstack/react-query": "^5.99.1",
-    "@vercel/analytics": "^2.0.1",
+    "@fontsource/dm-serif-display": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
     "clsx": "^2.1.1",
-    "date-fns": "^4.1.0",
-    "joi": "^18.1.2",
     "lucide-react": "^0.535.0",
-    "negotiator": "^1.0.0",
-    "next": "16.2.4",
-    "next-themes": "^0.4.6",
-    "react": "19.2.5",
-    "react-dom": "19.2.5",
-    "react-hook-form": "^7.72.1",
-    "tailwind-merge": "^3.5.0",
-    "three": "^0.184.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.12",
-    "@tailwindcss/postcss": "^4.2.2",
-    "@types/negotiator": "^0.6.4",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3"
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
   }
 }

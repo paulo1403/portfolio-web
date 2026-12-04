@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paulo Llanos · Software Engineer, GenAI &amp; Agentic Systems</title>
+    <meta
+      name="description"
+      content="Software engineer with 5+ years building production systems. I build the tooling that lets AI agents work on real codebases: MCP integrations, multi-repo knowledge bases and impact analysis."
+    />
+    <link rel="canonical" href="https://portfolio.paulollanos.dev/en/" />
+    <link rel="alternate" hreflang="en" href="https://portfolio.paulollanos.dev/en/" />
+    <link rel="alternate" hreflang="es" href="https://portfolio.paulollanos.dev/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://portfolio.paulollanos.dev/en/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Paulo Llanos" />
+    <meta property="og:title" content="Paulo Llanos · Software Engineer, GenAI &amp; Agentic Systems" />
+    <meta
+      property="og:description"
+      content="I build the tooling that lets AI agents work on real codebases: MCP integrations, a multi-repo knowledge base and impact analysis before any change."
+    />
+    <meta property="og:url" content="https://portfolio.paulollanos.dev/en/" />
+    <meta property="og:image" content="https://portfolio.paulollanos.dev/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@paulo1403" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored
+            ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -43,7 +43,7 @@ no es una landing de producto: es un dossier con evidencia.
 
 ## Restricciones
 
-- Vite 8, React 19, TypeScript, Tailwind 4.3. Sin Next, sin router, sin SSR.
+- Vite 8, React 19, TypeScript, Tailwind 4.3. Sin Next, sin router, sin SSR en runtime. El HTML se prerenderiza en el build.
 - Dos entradas estáticas: `/en/index.html` y `/es/index.html`.
 - Deploy actual: build a `dist/`, servidor Bun en el puerto 3000, systemd,
   Cloudflare Tunnel.
@@ -59,7 +59,7 @@ no es una landing de producto: es un dossier con evidencia.
 
 | | Enfoque | Trade-off | Decisión |
 |---|---|---|---|
-| A | Vite multipágina estática (`/en`, `/es`), sin router ni SSR | Simple, SEO real, cero runtime; dos HTML que mantener | **Elegido** |
+| A | Vite multipágina estática (`/en`, `/es`), sin router y con prerender en build | Simple, SEO real, cero runtime; dos HTML y un paso de prerender | **Elegido** |
 | B | React Router 8 en framework mode con SSR | Potente, pero suma servidor y configuración para una sola página | Descartado |
 | C | Astro con islas de React | Mejor performance estática, pero cambia el framework y el modelo mental | Descartado |
 
@@ -133,7 +133,8 @@ woff2, subset latino, con `font-display: swap` y preload de DM Serif.
    izquierda con índice, año, rol y stack; derecha con título, problema, enfoque y
    resultado. Imagen o diagrama a un lado, alternando. Sin cards.
 5. **Experience**: 3 roles y una línea de roles tempranos. Fechas a la derecha,
-   2-3 bullets por rol. Sin tags por rol.
+   2-3 bullets por rol. Sin tags por rol. Al final, una entrada compacta de
+   **Publication** con el título exacto, iJOE 20(3), 2024, Q2 y el DOI como link.
 6. **About**: 2 párrafos y 3 notas fuera del teclado (Linux, ciclismo, música).
 7. **Archive**: tabla compacta con los proyectos restantes: año, nombre, stack, link.
 8. **Contact**: email grande, LinkedIn, GitHub, CV EN/ES. Sin formulario.
@@ -190,7 +191,9 @@ Casos:
    MCP, passkeys, acceso desde desktop y celular. Stack: Linux, Docker, Cloudflare,
    Bun.
 
-Los 11 proyectos restantes van al archivo, sin descripción larga.
+El archivo tiene 11 filas. Los casos consumen Belcorp, QuipuMed y Voting System;
+Portafolio no se lista porque este sitio es el portfolio. Si una URL viva no
+responde, el link va a GitHub; si no hay repo público, la fila va sin link.
 
 ## i18n y SEO
 
@@ -215,7 +218,12 @@ Los 11 proyectos restantes van al archivo, sin descripción larga.
 ## Build y deploy
 
 - `vite.config.ts` con dos inputs: `index.html` y `es/index.html`.
-- `bun run build` genera `dist/`.
+- `bun run build` genera `dist/` en dos pasos: build cliente y build SSR de
+  `src/entry-server.tsx`. `scripts/prerender.mjs` renderiza `/en` y `/es`, inyecta
+  el HTML en el `<div id="root">` de cada entrada y escribe los archivos finales.
+- El cliente usa `hydrateRoot`. Un script inline en el `<head>` aplica el tema antes
+  del primer paint. Sin ese paso, `dist/en/index.html` sería un div vacío y el SEO
+  prometido no existiría.
 - `server.ts` con `Bun.serve`: sirve `dist/`, redirige `/`, cachea assets con hash y
   no cachea HTML.
 - systemd: `WorkingDirectory=/home/paulo/personal/portfolio-web`,
@@ -226,7 +234,8 @@ Los 11 proyectos restantes van al archivo, sin descripción larga.
 
 ## Acceptance
 
-- `/en` y `/es` cargan estáticos, con meta y canonical correctos.
+- `/en` y `/es` cargan estáticos con el H1, el copy y el SVG en el HTML, y con
+  meta y canonical correctos. `curl` sin JS los muestra completos.
 - No hay scroll horizontal en 360, 768 y 1440.
 - Light y dark funcionan y cumplen contraste.
 - El diagrama se dibuja al scrollear y se ve completo sin soporte o con reduced
@@ -246,6 +255,8 @@ Los 11 proyectos restantes van al archivo, sin descripción larga.
 - Imágenes de casos: se usan las existentes; los casos sin screenshot llevan diagrama.
 - Sin foto personal.
 - Sin analytics.
+- Resultados de casos: se usan los datos reales que aporte Paulo; si no hay, la
+  plantilla usa "What shipped" y no inventa impacto.
 
 ## Fuera de alcance
 

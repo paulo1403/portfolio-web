@@ -1,15 +1,25 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Content } from "../content";
 import type { Lang } from "../lang";
 
 export function LandscapeHero({ content, lang }: { content: Content; lang: Lang }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [viewBox, setViewBox] = useState("0 0 1440 900");
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 720px)");
+    const update = () => setViewBox(query.matches ? "760 0 800 900" : "0 0 1440 900");
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.matchMedia("(max-width: 720px)").matches) return;
+
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
 
     let cancelled = false;
     let context: { revert: () => void } | undefined;
@@ -24,6 +34,26 @@ export function LandscapeHero({ content, lang }: { content: Content; lang: Lang 
       gsap.registerPlugin(ScrollTrigger);
 
       context = gsap.context(() => {
+        if (mobile) {
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: 1,
+            },
+          });
+
+          timeline
+            .to(".ridge-far", { x: -30, y: 10, ease: "none" }, 0)
+            .to(".ridge-mid", { x: 40, y: 18, ease: "none" }, 0)
+            .to(".ridge-near", { x: -50, y: 26, ease: "none" }, 0)
+            .to(".ridge-front", { x: 40, y: 16, ease: "none" }, 0)
+            .to(".ridge-front-2", { x: 60, y: 24, ease: "none" }, 0)
+            .to(".sun", { attr: { cy: 320, r: 140 }, ease: "none" }, 0);
+          return;
+        }
+
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: section,
@@ -55,7 +85,7 @@ export function LandscapeHero({ content, lang }: { content: Content; lang: Lang 
       <div className="hero-stage">
         <svg
           className="landscape"
-          viewBox="0 0 1440 900"
+          viewBox={viewBox}
           preserveAspectRatio="xMidYMax slice"
           aria-hidden="true"
           focusable="false"
@@ -74,7 +104,7 @@ export function LandscapeHero({ content, lang }: { content: Content; lang: Lang 
             </radialGradient>
           </defs>
 
-          <rect width="1440" height="900" fill="url(#hero-sky)" />
+          <rect x="-500" width="2440" height="900" fill="url(#hero-sky)" />
           <circle className="sun" cx="1160" cy="220" r="130" fill="url(#hero-sun)" />
 
           <g

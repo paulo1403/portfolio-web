@@ -1236,7 +1236,8 @@ button {
 
   .hero-copy {
     height: auto;
-    padding: 28px 0 64px;
+    padding-top: 28px;
+    padding-bottom: 64px;
   }
 
   .hero-grid {

@@ -1,10 +1,33 @@
+import { About } from "./components/About";
+import { Archive } from "./components/Archive";
+import { Contact } from "./components/Contact";
+import { Experience } from "./components/Experience";
+import { Footer } from "./components/Footer";
+import { Hero } from "./components/Hero";
+import { Nav } from "./components/Nav";
+import { SkipLink } from "./components/SkipLink";
+import { SystemMap } from "./components/SystemMap";
+import { Work } from "./components/Work";
+import { getContent } from "./content";
 import type { Lang } from "./lang";
 
 export default function App({ lang }: { lang: Lang }) {
+  const content = getContent(lang);
+
   return (
-    <main className="shell" style={{ padding: "96px 0" }}>
-      <h1 className="display">Paulo Llanos</h1>
-      <p>{lang === "es" ? "Portfolio en construcción." : "Portfolio under construction."}</p>
-    </main>
+    <>
+      <SkipLink label={content.nav.skip} />
+      <Nav content={content} lang={lang} />
+      <main id="main">
+        <Hero content={content} lang={lang} />
+        <Work content={content} />
+        <SystemMap content={content} />
+        <Experience content={content} />
+        <About content={content} />
+        <Archive content={content} />
+        <Contact content={content} />
+      </main>
+      <Footer content={content} />
+    </>
   );
 }

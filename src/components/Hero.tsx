@@ -16,11 +16,15 @@ export function Hero({ content, lang }: { content: Content; lang: Lang }) {
             <a className="cta" href="#work">
               {content.hero.workCta}
             </a>
-            <a className="cta-ghost" href={`/cv-${lang}.pdf`} download>
+            <a className="cta-ghost" href={`/cv-${lang}-2026.pdf`} download>
               {content.hero.cvCta}
             </a>
             <div className="hero-links">
-              <a href="https://github.com/paulo1403" target="_blank" rel="noreferrer">
+              <a
+                href="https://github.com/paulo1403"
+                target="_blank"
+                rel="noreferrer"
+              >
                 {content.hero.github}
               </a>
               <a

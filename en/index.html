@@ -20,20 +20,26 @@
       content="I build the tooling that lets AI agents work on real codebases: MCP integrations, a multi-repo knowledge base and impact analysis before any change."
     />
     <meta property="og:url" content="https://portfolio.paulollanos.dev/en/" />
-    <meta property="og:image" content="https://portfolio.paulollanos.dev/og-image.jpg" />
+    <meta property="og:image" content="https://portfolio.paulollanos.dev/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Paulo Llanos, Software Engineer, GenAI and Agentic Systems" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@paulo1403" />
+    <meta name="twitter:image" content="https://portfolio.paulollanos.dev/og-en.png" />
     <meta name="theme-color" content="#F4F1EA" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      (function () {
+      (() => {
         try {
-          var stored = localStorage.getItem("theme");
-          var dark = stored
+          const stored = localStorage.getItem("theme");
+          const dark = stored
             ? stored === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#14110E" : "#F4F1EA");
         } catch (error) {}
       })();
     </script>

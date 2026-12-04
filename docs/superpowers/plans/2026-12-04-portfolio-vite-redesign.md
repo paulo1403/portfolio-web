@@ -35,12 +35,14 @@
 ### Task 1: Fundación Vite, dos entradas y prerender
 
 **Files:**
+
 - Modify: `package.json`
 - Create: `vite.config.ts`, `src/main.tsx`, `src/App.tsx`, `src/entry-server.tsx`, `src/styles.css`, `scripts/prerender.mjs`, `index.html`, `es/index.html`
 - Modify: `.gitignore`, `tsconfig.json`
 - Delete: `pnpm-lock.yaml`
 
 **Interfaces:**
+
 - Produces: `type Lang = "en" | "es"`; `App({ lang }: { lang: Lang })`; `render(lang: Lang): string`.
 
 - [ ] **Step 1: Reescribir `package.json`.** Quitar `next`, `three`, `@react-three/*`, `@tanstack/react-query`, `joi`, `react-hook-form`, `@emailjs/browser`, `date-fns`, `next-themes`, `@vercel/analytics`. Agregar `vite@8`, `@vitejs/plugin-react@6`, `tailwindcss@4.3`, `@tailwindcss/postcss`, `@fontsource/dm-serif-display`, `@fontsource/inter`, `@fontsource/jetbrains-mono`, `playwright-core`, tipos. Scripts: `dev`, `build:client`, `build:ssr`, `prerender`, `build`, `serve`, `qa`.
@@ -68,9 +70,11 @@ Expected: build sin errores y ambas entradas con HTML dentro de `#root`.
 ### Task 2: Modelo de contenido y copy EN/ES
 
 **Files:**
+
 - Create: `src/content/types.ts`, `src/content/en.ts`, `src/content/es.ts`, `src/content/index.ts`
 
 **Interfaces:**
+
 - `Content` con `meta`, `nav`, `hero`, `system`, `work`, `experience`, `about`, `archive`, `contact`, `footer`.
 - `CaseStudy`, `Job`, `ArchiveItem`.
 
@@ -93,10 +97,12 @@ Expected: `4 10`, sin errores de tipos.
 ### Task 3: Tema, navegación y menú móvil
 
 **Files:**
+
 - Create: `src/lib/theme.ts`, `src/components/Nav.tsx`, `src/components/MobileMenu.tsx`, `src/components/ThemeToggle.tsx`, `src/components/SkipLink.tsx`
 - Modify: `src/App.tsx`, `src/styles.css`
 
 **Interfaces:**
+
 - Consumes: `Content["nav"]`.
 - Produces: `Nav({ content, lang })`; `ThemeToggle()`.
 
@@ -113,10 +119,12 @@ Verificación: build y revisión manual en 360 px; abrir/cerrar con teclado y co
 ### Task 4: Hero y diagrama del sistema
 
 **Files:**
+
 - Create: `src/components/Hero.tsx`, `src/components/SystemMap.tsx`
 - Modify: `src/styles.css`
 
 **Interfaces:**
+
 - Consumes: `Content["hero"]`, `Content["system"]`.
 
 - [ ] **Step 1: `Hero`.** Eyebrow, nombre, rol, bajada, CTA a `#work` y descarga de CV, links GitHub/LinkedIn.
@@ -131,10 +139,12 @@ Verificación: build, render a 1440 y 390, scroll hasta la banda y confirmar el 
 ### Task 5: Casos y archivo
 
 **Files:**
+
 - Create: `src/components/Work.tsx`, `src/components/CaseStudy.tsx`, `src/components/CaseFigure.tsx`, `src/components/Archive.tsx`
 - Modify: `src/styles.css`
 
 **Interfaces:**
+
 - Consumes: `Content["work"]`, `Content["archive"]`.
 
 - [ ] **Step 1: `CaseStudy`.** Problem / Approach / What shipped / Why it matters; meta con año, rol y stack; links.
@@ -149,10 +159,12 @@ Verificación: build, revisar links con `curl`, y confirmar que imágenes y diag
 ### Task 6: Experiencia, publicación, about, contacto y footer
 
 **Files:**
+
 - Create: `src/components/Experience.tsx`, `src/components/About.tsx`, `src/components/Contact.tsx`, `src/components/Footer.tsx`
 - Modify: `src/App.tsx`
 
 **Interfaces:**
+
 - Consumes: `Content["experience"]`, `Content["about"]`, `Content["contact"]`, `Content["footer"]`.
 
 - [ ] **Step 1: `Experience`.** 3 roles con fechas corregidas (Belcorp abr 2025, Rimac feb 2024, CRD sep 2022), línea de roles tempranos 2021-2024 y publicación con DOI.
@@ -167,6 +179,7 @@ Verificación: `bunx tsc --noEmit`; comparar fechas y títulos contra `~/persona
 ### Task 7: SEO, prerender final y assets
 
 **Files:**
+
 - Modify: `index.html`, `es/index.html`
 - Create: `public/robots.txt`, `public/sitemap.xml`
 - Modify: `src/App.tsx`
@@ -192,6 +205,7 @@ Expected: build OK, H1 por idioma, 4 casos.
 ### Task 8: QA automatizado y correcciones
 
 **Files:**
+
 - Create: `scripts/qa.mjs`
 - Modify: lo que falle.
 
@@ -208,11 +222,13 @@ Verificación: `bun run qa` con exit 0 y las cuatro categorías de Lighthouse en
 ### Task 9: CV ES, deploy y smoke test
 
 **Files:**
+
 - Modify: `~/personal/cv/cv-es.html`, `~/personal/cv/build.sh`, `~/personal/cv/DESIGN.md`
 - Create: `server.ts`, `public/cv-en.pdf`, `public/cv-es.pdf`
 - Modify: `.github/workflows/deploy.yml`, `package.json`
 
 **Interfaces:**
+
 - Produces: `server.ts` con `Bun.serve` en `PORT` (default 3000).
 
 - [ ] **Step 1: CV ES GenAI.** Actualizar rol, perfil, bullets de Belcorp, proyectos y metadatos para espejar el CV EN. Build y verificar 2 páginas.

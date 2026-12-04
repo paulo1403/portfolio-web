@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paulo Llanos · Software Engineer</title>
     <script>
-      (function () {
+      (() => {
         try {
-          var stored = localStorage.getItem("theme");
-          var dark = stored
+          const stored = localStorage.getItem("theme");
+          const dark = stored
             ? stored === "dark"
             : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
@@ -16,8 +16,8 @@
       })();
     </script>
     <script>
-      (function () {
-        var language = (navigator.language || "en").toLowerCase();
+      (() => {
+        const language = (navigator.language || "en").toLowerCase();
         window.location.replace(language.indexOf("es") === 0 ? "/es/" : "/en/");
       })();
     </script>

@@ -50,7 +50,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--paper);
 }
 
 a {
@@ -163,6 +163,9 @@ button {
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -182,15 +185,22 @@ button {
 }
 
 .nav-cv {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 2px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .nav-lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -202,8 +212,8 @@ button {
 }
 
 .icon-button {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,12 +351,19 @@ button {
 
 .hero-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 20px;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .hero-links a:hover {
@@ -364,7 +381,9 @@ button {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .cta:hover {
@@ -472,13 +491,17 @@ button {
 }
 
 .case-links a {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule);
 }
 
 .case-links a:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .case-body {
@@ -737,6 +760,11 @@ button {
 }
 
 .archive-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
   text-align: right;
   font-size: 16px;
   color: var(--accent);
@@ -833,6 +861,9 @@ button {
   grid-column: 4 / 11;
   font-size: 19px;
   line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
 }
 
 .publication-title:hover {
@@ -845,6 +876,12 @@ button {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   color: var(--muted);
+}
+
+.publication-detail a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
 }
 
 /* About */
@@ -901,6 +938,10 @@ button {
   border-top: 1px solid var(--rule);
 }
 
+.contact-title {
+  margin: 0;
+}
+
 .contact-lead {
   max-width: 52ch;
   margin: 16px 0 40px;
@@ -934,13 +975,17 @@ button {
 }
 
 .contact-links a {
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--rule);
 }
 
 .contact-links a:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* Footer */
@@ -959,6 +1004,12 @@ button {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-inner a:hover {
@@ -1031,6 +1082,39 @@ button {
   .job-bullets {
     order: 3;
   }
+
+  .system-svg {
+    display: none;
+  }
+
+  .system-list {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 32px;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    list-style: none;
+  }
+
+  .system-list li {
+    border-left: 1px solid var(--accent);
+    padding: 0 0 20px 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .system-list li:last-child {
+    padding-bottom: 0;
+  }
+
+  .system-notes {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1101,39 +1185,6 @@ button {
   .hero-role {
     font-size: 11px;
     line-height: 1.6;
-  }
-
-  .system-svg {
-    display: none;
-  }
-
-  .system-list {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0 0 32px;
-    padding: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    list-style: none;
-  }
-
-  .system-list li {
-    border-left: 1px solid var(--accent);
-    padding: 0 0 20px 16px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .system-list li:last-child {
-    padding-bottom: 0;
-  }
-
-  .system-notes {
-    grid-template-columns: 1fr;
   }
 
   .about-grid {

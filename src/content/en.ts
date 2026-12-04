@@ -2,11 +2,6 @@ import type { Content } from "./types";
 
 export const en: Content = {
   lang: "en",
-  meta: {
-    title: "Paulo Llanos · Software Engineer, GenAI & Agentic Systems",
-    description:
-      "Software engineer with 5+ years building production systems. I build the tooling that lets AI agents work on real codebases: MCP integrations, multi-repo knowledge bases and impact analysis.",
-  },
   nav: {
     work: "Work",
     systems: "Systems",
@@ -96,13 +91,13 @@ export const en: Content = {
         role: "Software Engineer · Belcorp",
         stack: ["TypeScript", "Bun", "Vite", "MCP", "CodeGraph", "React"],
         problem:
-          "A platform split across a dozen repositories. Every change began with manual context gathering: which service owns this, what calls it, and which document explains it.",
+          "A platform split across seventeen repositories. Every change began with manual context gathering: which service owns this, what calls it, and which document explains it.",
         approach:
           "Built a documentation wiki with cross-repo contracts and code-graph data, then an agent extension that packages domain instructions and skills so the assistant follows the team's flow.",
         shipped:
           "A wiki agents can query, an extension that ships instructions and skills, and impact-analysis workflows that run before a change.",
         why: "The assistant stops guessing and starts from the same map the team uses.",
-        diagram: ["12 repos", "Wiki + graph", "Agents"],
+        diagram: ["17 repos", "Wiki + graph", "Agents"],
         links: [],
       },
       {
@@ -127,20 +122,28 @@ export const en: Content = {
         shipped:
           "A working EHR with role-based access, document storage and a production deployment path.",
         why: "It is the kind of software that has to be correct, not just demo well.",
-        image: "/projects/quipumed.jpg",
-        links: [{ label: "GitHub", href: "https://github.com/paulo1403/quipumed" }],
+        diagram: ["Clinics", "SOAP + labs", "Records"],
+        links: [],
       },
       {
         slug: "mca-makeup",
         title: "MCA Makeup",
         year: "2026",
         role: "Full stack",
-        stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Tailwind"],
+        stack: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Prisma",
+          "PostgreSQL",
+          "Tailwind",
+        ],
         problem:
           "A professional makeup artist was running bookings through direct messages: double bookings, no calendar and no record of past clients.",
         approach:
           "Built a booking platform with a real-time calendar, service and testimonial management, and an admin panel the artist can run without help.",
-        shipped: "A live booking product with authentication, notifications and an admin surface.",
+        shipped:
+          "A live booking product with authentication, notifications and an admin surface.",
         why: "A small business got a system it uses every day, not a portfolio demo.",
         image: "/projects/mca-makeup.jpg",
         links: [
@@ -153,7 +156,14 @@ export const en: Content = {
         title: "A self-hosted AI workspace",
         year: "2024 – Present",
         role: "Infrastructure and tooling",
-        stack: ["Linux", "Docker", "Cloudflare Tunnel", "Bun", "MCP", "OpenCode"],
+        stack: [
+          "Linux",
+          "Docker",
+          "Cloudflare Tunnel",
+          "Bun",
+          "MCP",
+          "OpenCode",
+        ],
         problem:
           "Agent workflows break when they depend on a laptop, a browser tab and a vendor session.",
         approach:
@@ -204,7 +214,8 @@ export const en: Content = {
       "Earlier experience, 2021 – 2024: frontend and Python roles at Aceroyalty, FRACTAL, Neómadas, Transforma Digital and Netdreams.",
     publication: {
       label: "Publication",
-      title: "Electronic Health Record Interoperability System in Peru Using Blockchain",
+      title:
+        "Electronic Health Record Interoperability System in Peru Using Blockchain",
       detail: "iJOE 20(3), 2024 · Q2",
       href: "https://doi.org/10.3991/ijoe.v20i03.44507",
     },
@@ -237,12 +248,16 @@ export const en: Content = {
     lead: "Other things I built, without the case study.",
     items: [
       {
-        year: "2025",
+        year: "2024",
         title: "Rimac Monitoring Center",
         stack: "React · TypeScript · Leaflet",
         href: "https://centrodemonitoreo.rimac.com/",
       },
-      { year: "2023", title: "HolaLink", stack: "React · AWS Lambda · MongoDB" },
+      {
+        year: "2023",
+        title: "HolaLink",
+        stack: "React · AWS Lambda · MongoDB",
+      },
       {
         year: "2026",
         title: "Notes",
@@ -259,7 +274,6 @@ export const en: Content = {
         year: "2026",
         title: "BioChain",
         stack: "FHIR R4 · TypeScript",
-        href: "https://github.com/paulo1403/biochain",
       },
       {
         year: "2025",
@@ -305,8 +319,8 @@ export const en: Content = {
       },
     ],
     cv: [
-      { label: "CV · English", href: "/cv-en.pdf" },
-      { label: "CV · Español", href: "/cv-es.pdf" },
+      { label: "CV · English", href: "/cv-en-2026.pdf" },
+      { label: "CV · Español", href: "/cv-es-2026.pdf" },
     ],
   },
   footer: {

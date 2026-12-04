@@ -26,48 +26,92 @@ export function SystemMap({ content }: { content: Content }) {
             <desc id="map-desc">{system.figure.desc}</desc>
 
             <g>
-              <rect className="map-box" x="40" y="150" width="240" height="220" />
+              <rect
+                className="map-box"
+                x="40"
+                y="150"
+                width="240"
+                height="220"
+              />
               <text className="map-node-title" x="60" y="184">
                 {nodes.sources.title}
               </text>
               {nodes.sources.items.map((item, index) => (
-                <text className="map-text" x="60" y={226 + index * 34} key={item}>
+                <text
+                  className="map-text"
+                  x="60"
+                  y={226 + index * 34}
+                  key={item}
+                >
                   {item}
                 </text>
               ))}
             </g>
 
             <g>
-              <rect className="map-box" x="360" y="200" width="180" height="120" />
+              <rect
+                className="map-box"
+                x="360"
+                y="200"
+                width="180"
+                height="120"
+              />
               <text className="map-node-title" x="380" y="234">
                 {nodes.mcp.title}
               </text>
               {nodes.mcp.items.map((item, index) => (
-                <text className="map-text" x="380" y={268 + index * 28} key={item}>
+                <text
+                  className="map-text"
+                  x="380"
+                  y={268 + index * 28}
+                  key={item}
+                >
                   {item}
                 </text>
               ))}
             </g>
 
             <g>
-              <rect className="map-box" x="620" y="170" width="240" height="180" />
+              <rect
+                className="map-box"
+                x="620"
+                y="170"
+                width="240"
+                height="180"
+              />
               <text className="map-node-title" x="640" y="204">
                 {nodes.workspace.title}
               </text>
               {nodes.workspace.items.map((item, index) => (
-                <text className="map-text" x="640" y={248 + index * 34} key={item}>
+                <text
+                  className="map-text"
+                  x="640"
+                  y={248 + index * 34}
+                  key={item}
+                >
                   {item}
                 </text>
               ))}
             </g>
 
             <g>
-              <rect className="map-box" x="940" y="190" width="200" height="140" />
+              <rect
+                className="map-box"
+                x="940"
+                y="190"
+                width="200"
+                height="140"
+              />
               <text className="map-node-title" x="960" y="224">
                 {nodes.output.title}
               </text>
               {nodes.output.items.map((item, index) => (
-                <text className="map-text" x="960" y={258 + index * 28} key={item}>
+                <text
+                  className="map-text"
+                  x="960"
+                  y={258 + index * 28}
+                  key={item}
+                >
                   {item}
                 </text>
               ))}

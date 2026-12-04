@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import type { Content } from "../content";
 import type { Lang } from "../lang";
 import { LanguageLink } from "./LanguageLink";
@@ -29,6 +29,14 @@ export function MobileMenu({ open, onClose, content, lang, buttonRef }: Props) {
     const last = focusable[focusable.length - 1];
     first?.focus();
 
+    const background = [
+      document.querySelector<HTMLElement>("header.nav"),
+      document.querySelector<HTMLElement>("main"),
+      document.querySelector<HTMLElement>("footer"),
+    ].filter((element): element is HTMLElement => element !== null);
+
+    for (const element of background) element.setAttribute("inert", "");
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
@@ -38,10 +46,15 @@ export function MobileMenu({ open, onClose, content, lang, buttonRef }: Props) {
 
       if (event.key !== "Tab" || focusable.length === 0) return;
 
-      if (event.shiftKey && document.activeElement === first) {
+      const index = focusable.indexOf(document.activeElement as HTMLElement);
+
+      if (event.shiftKey && index <= 0) {
         event.preventDefault();
         last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (
+        !event.shiftKey &&
+        (index === -1 || index === focusable.length - 1)
+      ) {
         event.preventDefault();
         first?.focus();
       }
@@ -54,6 +67,7 @@ export function MobileMenu({ open, onClose, content, lang, buttonRef }: Props) {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      for (const element of background) element.removeAttribute("inert");
       buttonRef.current?.focus();
     };
   }, [open, onClose, buttonRef]);
@@ -90,7 +104,10 @@ export function MobileMenu({ open, onClose, content, lang, buttonRef }: Props) {
           </button>
         </div>
 
-        <nav className="menu-links" aria-label={lang === "es" ? "Principal" : "Primary"}>
+        <nav
+          className="menu-links"
+          aria-label={lang === "es" ? "Principal" : "Primary"}
+        >
           {items.map((item) => (
             <a key={item.href} href={item.href} onClick={onClose}>
               {item.label}
@@ -104,10 +121,14 @@ export function MobileMenu({ open, onClose, content, lang, buttonRef }: Props) {
         </div>
 
         <div className="menu-foot">
-          <a href={`/cv-${lang}.pdf`} download>
+          <a href={`/cv-${lang}-2026.pdf`} download>
             {content.nav.cv} PDF
           </a>
-          <a href="https://github.com/paulo1403" target="_blank" rel="noreferrer">
+          <a
+            href="https://github.com/paulo1403"
+            target="_blank"
+            rel="noreferrer"
+          >
             GitHub
           </a>
           <a

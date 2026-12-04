@@ -1,4 +1,4 @@
-import type { Content, CaseStudy as CaseStudyType } from "../content";
+import type { CaseStudy as CaseStudyType, Content } from "../content";
 import { CaseDiagram } from "./CaseDiagram";
 
 type Props = {
@@ -11,7 +11,10 @@ export function CaseStudy({ study, index, labels }: Props) {
   const diagram = study.diagram;
 
   return (
-    <article className={`case ${index % 2 === 1 ? "case-flip" : ""}`} id={study.slug}>
+    <article
+      className={`case ${index % 2 === 1 ? "case-flip" : ""}`}
+      id={study.slug}
+    >
       <div className="case-meta">
         <p className="eyebrow">{study.year}</p>
         <p className="case-role">{study.role}</p>
@@ -23,7 +26,12 @@ export function CaseStudy({ study, index, labels }: Props) {
         {study.links.length > 0 && (
           <div className="case-links">
             {study.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {link.label}
               </a>
             ))}

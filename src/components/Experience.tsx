@@ -40,7 +40,16 @@ export function Experience({ content }: { content: Content }) {
           >
             {experience.publication.title}
           </a>
-          <p className="publication-detail">{experience.publication.detail}</p>
+          <p className="publication-detail">
+            {experience.publication.detail} ·{" "}
+            <a
+              href={experience.publication.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {experience.publication.href.replace("https://doi.org/", "DOI ")}
+            </a>
+          </p>
         </div>
       </div>
     </section>

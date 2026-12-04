@@ -22,11 +22,18 @@ export function Nav({ content, lang }: { content: Content; lang: Lang }) {
     <>
       <header className="nav">
         <div className="shell nav-inner">
-          <a href="#top" className="brand" aria-label="Paulo Llanos">
+          <a
+            href="#top"
+            className="brand"
+            aria-label={`PL, ${content.hero.name}`}
+          >
             PL
           </a>
 
-          <nav className="nav-links" aria-label={lang === "es" ? "Principal" : "Primary"}>
+          <nav
+            className="nav-links"
+            aria-label={lang === "es" ? "Principal" : "Primary"}
+          >
             {items.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
@@ -35,7 +42,7 @@ export function Nav({ content, lang }: { content: Content; lang: Lang }) {
           </nav>
 
           <div className="nav-actions">
-            <a className="nav-cv" href={`/cv-${lang}.pdf`} download>
+            <a className="nav-cv" href={`/cv-${lang}-2026.pdf`} download>
               {content.nav.cv}
             </a>
             <ThemeToggle label={content.nav.theme} />
@@ -45,7 +52,7 @@ export function Nav({ content, lang }: { content: Content; lang: Lang }) {
               type="button"
               className="nav-menu icon-button"
               aria-expanded={open}
-              aria-controls="mobile-menu"
+              aria-controls={open ? "mobile-menu" : undefined}
               onClick={() => setOpen(true)}
             >
               <Menu size={18} aria-hidden="true" />

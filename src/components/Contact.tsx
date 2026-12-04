@@ -4,16 +4,24 @@ export function Contact({ content }: { content: Content }) {
   return (
     <section className="contact" id="contact">
       <div className="shell">
-        <p className="eyebrow">{content.contact.title}</p>
+        <h2 className="eyebrow contact-title">{content.contact.title}</h2>
         <p className="contact-lead">{content.contact.lead}</p>
 
-        <a className="contact-email display" href={`mailto:${content.contact.email}`}>
+        <a
+          className="contact-email display"
+          href={`mailto:${content.contact.email}`}
+        >
           {content.contact.email}
         </a>
 
         <div className="contact-links">
           {content.contact.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+            >
               {link.label}
             </a>
           ))}

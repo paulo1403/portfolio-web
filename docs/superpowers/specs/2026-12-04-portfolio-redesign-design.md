@@ -57,19 +57,19 @@ no es una landing de producto: es un dossier con evidencia.
 
 ### Migración
 
-| | Enfoque | Trade-off | Decisión |
-|---|---|---|---|
-| A | Vite multipágina estática (`/en`, `/es`), sin router y con prerender en build | Simple, SEO real, cero runtime; dos HTML y un paso de prerender | **Elegido** |
-| B | React Router 8 en framework mode con SSR | Potente, pero suma servidor y configuración para una sola página | Descartado |
-| C | Astro con islas de React | Mejor performance estática, pero cambia el framework y el modelo mental | Descartado |
+|     | Enfoque                                                                       | Trade-off                                                               | Decisión    |
+| --- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------- |
+| A   | Vite multipágina estática (`/en`, `/es`), sin router y con prerender en build | Simple, SEO real, cero runtime; dos HTML y un paso de prerender         | **Elegido** |
+| B   | React Router 8 en framework mode con SSR                                      | Potente, pero suma servidor y configuración para una sola página        | Descartado  |
+| C   | Astro con islas de React                                                      | Mejor performance estática, pero cambia el framework y el modelo mental | Descartado  |
 
 ### Dirección visual
 
-| | Enfoque | Trade-off | Decisión |
-|---|---|---|---|
-| A | Editorial de sistemas: papel, serif, mono, diagramas, casos como capítulos | Exige disciplina tipográfica y contenido real; se diferencia | **Elegido** |
-| B | Instrumento técnico: denso, datos y estado | Se lee como dashboard, no como portfolio | Descartado |
-| C | Cinematic dark: negro, tipo enorme, secuencias | "Dark = tech", motion pesado, menos legible | Descartado |
+|     | Enfoque                                                                    | Trade-off                                                    | Decisión    |
+| --- | -------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------- |
+| A   | Editorial de sistemas: papel, serif, mono, diagramas, casos como capítulos | Exige disciplina tipográfica y contenido real; se diferencia | **Elegido** |
+| B   | Instrumento técnico: denso, datos y estado                                 | Se lee como dashboard, no como portfolio                     | Descartado  |
+| C   | Cinematic dark: negro, tipo enorme, secuencias                             | "Dark = tech", motion pesado, menos legible                  | Descartado  |
 
 ## Sistema visual
 
@@ -83,14 +83,14 @@ Dial declarado: **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 
 ### Color
 
-| Token | Light | Dark | Uso |
-|---|---|---|---|
-| `--paper` | `#F4F1EA` | `#14110E` | Fondo |
-| `--surface` | `#FBF9F5` | `#1B1713` | Superficie de caso o imagen |
-| `--ink` | `#17130F` | `#EDE7DD` | Texto principal |
-| `--muted` | `#6B635A` | `#A79F93` | Metadatos y texto secundario |
-| `--rule` | `#D8D1C7` | `#35302A` | Líneas y bordes |
-| `--accent` | `#B23A22` | `#E07A5F` | Links, foco, path activo |
+| Token       | Light     | Dark      | Uso                          |
+| ----------- | --------- | --------- | ---------------------------- |
+| `--paper`   | `#F4F1EA` | `#14110E` | Fondo                        |
+| `--surface` | `#FBF9F5` | `#1B1713` | Superficie de caso o imagen  |
+| `--ink`     | `#17130F` | `#EDE7DD` | Texto principal              |
+| `--muted`   | `#6B635A` | `#A79F93` | Metadatos y texto secundario |
+| `--rule`    | `#D8D1C7` | `#35302A` | Líneas y bordes              |
+| `--accent`  | `#B23A22` | `#E07A5F` | Links, foco, path activo     |
 
 Contraste medido: ink/paper 16.4:1, muted/paper 5.2:1, accent/paper 5.3:1,
 ink/dark 15.3:1, muted/dark 7.2:1, accent/dark 6.4:1. Todos AA.

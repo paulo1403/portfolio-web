@@ -2,11 +2,6 @@ import type { Content } from "./types";
 
 export const es: Content = {
   lang: "es",
-  meta: {
-    title: "Paulo Llanos · Ingeniero de Software, GenAI y Sistemas Agénticos",
-    description:
-      "Ingeniero de software con más de 5 años construyendo sistemas en producción. Construyo el tooling que permite a agentes de IA trabajar sobre codebases reales: integraciones MCP, bases de conocimiento multi-repo y análisis de impacto.",
-  },
   nav: {
     work: "Trabajo",
     systems: "Sistemas",
@@ -47,7 +42,12 @@ export const es: Content = {
       nodes: {
         sources: {
           title: "FUENTES",
-          items: ["Documentación", "Tickets", "Repositorios", "Historial de git"],
+          items: [
+            "Documentación",
+            "Tickets",
+            "Repositorios",
+            "Historial de git",
+          ],
         },
         mcp: {
           title: "CAPA MCP",
@@ -96,13 +96,13 @@ export const es: Content = {
         role: "Ingeniero de Software · Belcorp",
         stack: ["TypeScript", "Bun", "Vite", "MCP", "CodeGraph", "React"],
         problem:
-          "Una plataforma repartida en una docena de repositorios. Cada cambio empezaba con recolección manual de contexto: qué servicio es dueño de esto, quién lo llama y qué documento lo explica.",
+          "Una plataforma repartida en 17 repositorios. Cada cambio empezaba con recolección manual de contexto: qué servicio es dueño de esto, quién lo llama y qué documento lo explica.",
         approach:
           "Construí una wiki de documentación con contratos cross-repo y datos del grafo de código, y una extensión de agentes que empaqueta instrucciones de dominio y skills para que el asistente siga el flujo del equipo.",
         shipped:
           "Una wiki que los agentes pueden consultar, una extensión que entrega instrucciones y skills, y flujos de análisis de impacto antes de cada cambio.",
         why: "El asistente deja de adivinar y arranca desde el mismo mapa que usa el equipo.",
-        diagram: ["12 repos", "Wiki + grafo", "Agentes"],
+        diagram: ["17 repos", "Wiki + grafo", "Agentes"],
         links: [],
       },
       {
@@ -127,22 +127,29 @@ export const es: Content = {
         shipped:
           "Una historia clínica funcional con acceso por roles, almacenamiento de documentos y un camino de despliegue a producción.",
         why: "Es el tipo de software que tiene que ser correcto, no solo verse bien en una demo.",
-        image: "/projects/quipumed.jpg",
-        links: [{ label: "GitHub", href: "https://github.com/paulo1403/quipumed" }],
+        diagram: ["Consultorios", "SOAP + labs", "Historia"],
+        links: [],
       },
       {
         slug: "mca-makeup",
         title: "MCA Makeup",
         year: "2026",
         role: "Full stack",
-        stack: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Tailwind"],
+        stack: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Prisma",
+          "PostgreSQL",
+          "Tailwind",
+        ],
         problem:
-          "Una maquilladora profesional manejaba las reservas por mensajes directos: dobles reservas, sin calendario y sin registro de clientas.",
+          "Una maquilladora profesional manejaba las reservas por mensajes directos: reservas duplicadas, sin calendario y sin registro de clientas.",
         approach:
           "Construí una plataforma de reservas con calendario en tiempo real, gestión de servicios y testimonios, y un panel de administración que la maquilladora puede manejar sin ayuda.",
         shipped:
           "Un producto de reservas en vivo, con autenticación, notificaciones y panel de administración.",
-        why: "Un negocio chico obtuvo un sistema que usa todos los días, no una demo de portfolio.",
+        why: "Un negocio pequeño obtuvo un sistema que usa todos los días, no una demo de portfolio.",
         image: "/projects/mca-makeup.jpg",
         links: [
           { label: "Sitio", href: "https://mca-makeup.vercel.app" },
@@ -154,7 +161,14 @@ export const es: Content = {
         title: "Un workspace de IA self-hosted",
         year: "2024 – Presente",
         role: "Infraestructura y tooling",
-        stack: ["Linux", "Docker", "Cloudflare Tunnel", "Bun", "MCP", "OpenCode"],
+        stack: [
+          "Linux",
+          "Docker",
+          "Cloudflare Tunnel",
+          "Bun",
+          "MCP",
+          "OpenCode",
+        ],
         problem:
           "Los flujos con agentes se rompen cuando dependen de una laptop, una pestaña del navegador y una sesión de un proveedor.",
         approach:
@@ -205,7 +219,8 @@ export const es: Content = {
       "Experiencia temprana, 2021 – 2024: roles de frontend y Python en Aceroyalty, FRACTAL, Neómadas, Transforma Digital y Netdreams.",
     publication: {
       label: "Publicación",
-      title: "Electronic Health Record Interoperability System in Peru Using Blockchain",
+      title:
+        "Electronic Health Record Interoperability System in Peru Using Blockchain",
       detail: "iJOE 20(3), 2024 · Q2",
       href: "https://doi.org/10.3991/ijoe.v20i03.44507",
     },
@@ -238,12 +253,16 @@ export const es: Content = {
     lead: "Otras cosas que construí, sin el caso de estudio.",
     items: [
       {
-        year: "2025",
+        year: "2024",
         title: "Centro de Monitoreo Rimac",
         stack: "React · TypeScript · Leaflet",
         href: "https://centrodemonitoreo.rimac.com/",
       },
-      { year: "2023", title: "HolaLink", stack: "React · AWS Lambda · MongoDB" },
+      {
+        year: "2023",
+        title: "HolaLink",
+        stack: "React · AWS Lambda · MongoDB",
+      },
       {
         year: "2026",
         title: "Notes",
@@ -260,7 +279,6 @@ export const es: Content = {
         year: "2026",
         title: "BioChain",
         stack: "FHIR R4 · TypeScript",
-        href: "https://github.com/paulo1403/biochain",
       },
       {
         year: "2025",
@@ -296,7 +314,7 @@ export const es: Content = {
   },
   contact: {
     title: "Contacto",
-    lead: "Si estás construyendo tooling de agentes, plataformas para developers o un producto que tiene que sobrevivir en producción, escribime.",
+    lead: "Si estás construyendo tooling de agentes, plataformas para developers o un producto que tiene que sobrevivir en producción, escríbeme.",
     email: "paulollanosc@gmail.com",
     links: [
       { label: "GitHub", href: "https://github.com/paulo1403" },
@@ -306,8 +324,8 @@ export const es: Content = {
       },
     ],
     cv: [
-      { label: "CV · English", href: "/cv-en.pdf" },
-      { label: "CV · Español", href: "/cv-es.pdf" },
+      { label: "CV · English", href: "/cv-en-2026.pdf" },
+      { label: "CV · Español", href: "/cv-es-2026.pdf" },
     ],
   },
   footer: {

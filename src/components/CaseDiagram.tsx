@@ -4,7 +4,7 @@ export function CaseDiagram({ labels }: { labels: [string, string, string] }) {
       className="case-diagram"
       viewBox="0 0 520 300"
       role="img"
-      aria-label={labels.join(" to ")}
+      aria-label={labels.join(" → ")}
     >
       <title>{labels.join(" → ")}</title>
       {labels.map((label, index) => (

@@ -36,10 +36,6 @@ export type ArchiveItem = {
 
 export type Content = {
   lang: Lang;
-  meta: {
-    title: string;
-    description: string;
-  };
   nav: {
     work: string;
     systems: string;

@@ -185,21 +185,25 @@ Casos:
    CodeGraph. Sin screenshots internos: diagrama.
 2. **QuipuMed**: historia clínica electrónica para consultorios. Stack: React, Vite,
    Bun, Elysia, PostgreSQL, MinIO, Docker.
-3. **Voting System**: recreación del proceso electoral peruano. Stack: React,
-   FastAPI, PostgreSQL, Docker, Cloudflare Tunnel.
+3. **MCA Makeup**: plataforma de reservas para una maquilladora profesional.
+   Calendario en tiempo real, testimonios y panel de administración. Stack: Next.js,
+   React, TypeScript, Prisma, Tailwind. Live en `mca-makeup.vercel.app`.
 4. **AI development environment**: OpenCode y OpenChamber self-hosted, dos instancias,
    MCP, passkeys, acceso desde desktop y celular. Stack: Linux, Docker, Cloudflare,
    Bun.
 
-El archivo tiene 11 filas. Los casos consumen Belcorp, QuipuMed y Voting System;
-Portafolio no se lista porque este sitio es el portfolio. Si una URL viva no
-responde, el link va a GitHub; si no hay repo público, la fila va sin link.
+El archivo tiene 10 filas. Los casos consumen Belcorp, QuipuMed y MCA Makeup.
+Voting System se excluye por decisión del autor: alcance chico, poco peso para el
+portfolio. Portafolio no se lista porque este sitio es el portfolio. Si una URL viva
+no responde, el link va a GitHub; si no hay repo público, la fila va sin link.
 
 ## i18n y SEO
 
 - `index.html` (en) y `es/index.html`, con `<html lang>` y `data-lang`.
 - `src/content/en.ts` y `src/content/es.ts` implementan el mismo tipo `Content`.
 - El switch de idioma es un `<a href="/es/">` o `/en/`.
+- La página en español usa el mismo posicionamiento GenAI. `cv-es.pdf` se regenera
+  con el mismo perfil y se copia al deploy junto con `cv-en.pdf`.
 - El servidor Bun redirige `/` según `Accept-Language` con un 302.
 - Cada entrada lleva title, description, canonical, `hreflang` en/es/x-default y OG
   propios. `public/robots.txt` y `public/sitemap.xml` con las dos URLs.

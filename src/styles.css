@@ -9,6 +9,16 @@
   --muted: #6b635a;
   --rule: #d8d1c7;
   --accent: #b23a22;
+  --sky-top: #f4f1ea;
+  --sky-mid: #f1dcc8;
+  --sky-low: #e9b48f;
+  --sun-core: #f8d9ae;
+  --sun-edge: #d97757;
+  --cloud: #fbf3e8;
+  --ridge-far: #e7c7ae;
+  --ridge-mid: #c99a7c;
+  --ridge-near: #8e5f4c;
+  --ridge-front: #17130f;
   color-scheme: light;
 }
 
@@ -19,6 +29,16 @@
   --muted: #a79f93;
   --rule: #35302a;
   --accent: #e07a5f;
+  --sky-top: #14110e;
+  --sky-mid: #2a1814;
+  --sky-low: #5a2a1e;
+  --sun-core: #f0c9a8;
+  --sun-edge: #b23a22;
+  --cloud: #3a2a22;
+  --ridge-far: #2a1f19;
+  --ridge-mid: #3a2a22;
+  --ridge-near: #4a3328;
+  --ridge-front: #0e0c0a;
   color-scheme: dark;
 }
 
@@ -306,10 +326,47 @@ button {
   color: var(--muted);
 }
 
-/* Hero */
+/* Hero landscape */
 
-.hero {
-  padding: 180px 0 96px;
+.hero-landscape {
+  position: relative;
+  height: 200vh;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding-top: 150px;
+}
+
+.hero-landscape .hero-links,
+.hero-landscape .cta-ghost {
+  color: var(--ink);
+}
+
+.hero-landscape .cta-ghost {
+  border-color: var(--ink);
+}
+
+.hero-landscape .hero-links a:hover,
+.hero-landscape .cta-ghost:hover {
+  color: var(--accent);
 }
 
 .hero-name {
@@ -1161,8 +1218,25 @@ button {
     font-size: 17px;
   }
 
-  .hero {
-    padding: 132px 0 72px;
+  .hero-landscape {
+    height: auto;
+  }
+
+  .hero-stage {
+    position: relative;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .landscape {
+    position: relative;
+    width: 100%;
+    height: 52svh;
+  }
+
+  .hero-copy {
+    height: auto;
+    padding: 28px 0 64px;
   }
 
   .hero-grid {
@@ -1238,5 +1312,15 @@ button {
   .footer-inner {
     flex-direction: column;
     gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 721px) {
+  .hero-landscape {
+    height: 100vh;
+  }
+
+  .hero-stage {
+    position: relative;
   }
 }

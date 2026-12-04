@@ -3,7 +3,7 @@ import { Archive } from "./components/Archive";
 import { Contact } from "./components/Contact";
 import { Experience } from "./components/Experience";
 import { Footer } from "./components/Footer";
-import { Hero } from "./components/Hero";
+import { LandscapeHero } from "./components/LandscapeHero";
 import { Nav } from "./components/Nav";
 import { SkipLink } from "./components/SkipLink";
 import { SystemMap } from "./components/SystemMap";
@@ -19,7 +19,7 @@ export default function App({ lang }: { lang: Lang }) {
       <SkipLink label={content.nav.skip} />
       <Nav content={content} lang={lang} />
       <main id="main">
-        <Hero content={content} lang={lang} />
+        <LandscapeHero content={content} lang={lang} />
         <Work content={content} />
         <SystemMap content={content} />
         <Experience content={content} />

@@ -78,8 +78,8 @@ Dial declarado: **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - ENERGY 3: el nombre ocupa la pantalla y hay un gesto fuerte (el diagrama). El resto
   es silencio.
 - RHYTHM 3: hero asimétrico, casos alternados, banda full-bleed, archivo compacto.
-- MOTION 2: dibujo de paths al scrollear, reveals por sección, hover states. Sin
-  parallax ni pinning.
+- MOTION 2: hero paisaje con scrub y pin, dibujo de paths del mapa de sistemas,
+  hover states. Nada de animación por elemento.
 
 ### Color
 
@@ -123,9 +123,11 @@ woff2, subset latino, con `font-display: swap` y preload de DM Serif.
 1. **Nav fijo**: "PL" a la izquierda; Work, Systems, Experience, About, Contact;
    a la derecha CV, tema y ES/EN. Fondo sólido y una línea inferior, sin blur.
    En mobile, botón de menú con panel full-screen, Escape y focus trap.
-2. **Hero**: eyebrow "Lima, Peru · Remote (UTC-5)", nombre gigante, rol
-   "Software Engineer · GenAI & Agentic Systems", una bajada de 2 líneas, acciones
-   "Selected work" y "Download CV", links GitHub y LinkedIn.
+2. **Hero paisaje**: escena SVG de valle, sol y crestas en la paleta del sitio,
+   fija durante dos pantallas. Al scrollear las capas se abren a distinta
+   profundidad, el sol se pone y el texto se desvanece. Debajo, eyebrow, nombre, rol,
+   bajada y acciones. En mobile el paisaje es una banda de 52svh y el texto va
+   debajo, sin animación.
 3. **System map**: banda full-bleed con el diagrama SVG que se dibuja al scrollear.
    Es la sección "Systems". Debajo, tres notas cortas: agent workspace, MCP layer,
    knowledge base.
@@ -210,7 +212,8 @@ no responde, el link va a GitHub; si no hay repo público, la fila va sin link.
 
 ## Performance y accesibilidad
 
-- JS inicial: React, React DOM y componentes. Sin librería de animación.
+- JS inicial: React, React DOM y componentes. GSAP y ScrollTrigger entran en un
+  chunk lazy solo para el hero; el mapa de sistemas sigue en CSS.
 - Imágenes de casos en WebP con `width`, `height`, `loading="lazy"` y `srcset` donde
   haga falta. Las que no existan no se inventan.
 - Fuentes subset, preload solo DM Serif y la Inter 400.
@@ -261,6 +264,19 @@ no responde, el link va a GitHub; si no hay repo público, la fila va sin link.
 - Sin analytics.
 - Resultados de casos: se usan los datos reales que aporte Paulo; si no hay, la
   plantilla usa "What shipped" y no inventa impacto.
+
+## Hero paisaje
+
+- Escena en un SVG `1440x900` con cielo en gradiente, sol radial, tres crestas y dos
+  capas de primer plano. Los colores salen de variables CSS, así que el mismo dibujo
+  funciona en light y dark.
+- La sección mide `200vh`; el stage es `sticky` de `100vh`. ScrollTrigger con `scrub`
+  mueve cada cresta a distinta profundidad, hunde el sol y desvanece el copy.
+- Mobile: sin sticky y sin GSAP. El paisaje es una banda de `52svh` y el texto va
+  debajo, sobre papel.
+- `prefers-reduced-motion`: una pantalla, escena compuesta, sin transforms.
+- El motivo es identidad y atmósfera, elegido por el dueño. La explicación técnica
+  sigue en el mapa de sistemas, que no se reemplaza.
 
 ## Fuera de alcance
 
